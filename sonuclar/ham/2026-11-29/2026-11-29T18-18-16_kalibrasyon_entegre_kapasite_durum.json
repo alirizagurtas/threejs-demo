@@ -1,0 +1,52 @@
+{
+ "kosu_sayisi": 9,
+ "tamamlanan": 1,
+ "fail_fast": true,
+ "durduruldu": {
+  "sira": 1,
+  "tur": "kalibrasyon",
+  "neden": "gpu_yuk_kararlilik: kaldi (aynı yükte kayma 0.41 ms > en küçük adımın yarısı 0.36 ms)"
+ },
+ "calistirilmayan": [
+  {
+   "yigin": "K",
+   "tekrar": 3,
+   "url": "K.html?bench=kalibrasyon&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "KG",
+   "tekrar": 3,
+   "url": "KG.html?bench=kalibrasyon&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "KG",
+   "tekrar": 1,
+   "url": "KG.html?bench=kalibrasyon&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "K",
+   "tekrar": 1,
+   "url": "K.html?bench=kalibrasyon&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "KG",
+   "tekrar": 2,
+   "url": "KG.html?bench=kalibrasyon&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "K",
+   "tekrar": 2,
+   "url": "K.html?bench=kalibrasyon&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "KG_yedek",
+   "tekrar": 3,
+   "url": "KG.html?bench=kalibrasyon&forceWebGL=1&mod=kapasite#6A664"
+  },
+  {
+   "yigin": "KG_yedek",
+   "tekrar": 1,
+   "url": "KG.html?bench=kalibrasyon&forceWebGL=1&mod=kapasite#6A664"
+  }
+ ]
+}

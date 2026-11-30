@@ -1,0 +1,67 @@
+{
+ "kosu_sayisi": 12,
+ "tamamlanan": 1,
+ "fail_fast": true,
+ "durduruldu": {
+  "sira": 1,
+  "tur": "protokol",
+  "neden": "gpu_sync_strategy fence istendi, tarayıcı senkron API sunmadı"
+ },
+ "calistirilmayan": [
+  {
+   "yigin": "D",
+   "tekrar": 1,
+   "url": "D.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "B",
+   "tekrar": 1,
+   "url": "B.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "H",
+   "tekrar": 1,
+   "url": "H.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "I",
+   "tekrar": 1,
+   "url": "I.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "L",
+   "tekrar": 1,
+   "url": "L.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "M",
+   "tekrar": 1,
+   "url": "M.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "A",
+   "tekrar": 1,
+   "url": "A.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "G",
+   "tekrar": 1,
+   "url": "G.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "F",
+   "tekrar": 1,
+   "url": "F.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "E",
+   "tekrar": 1,
+   "url": "E.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  },
+  {
+   "yigin": "C",
+   "tekrar": 1,
+   "url": "C.html?bench=std&render=demand&splatGirdi=ortak&kars=esit-is&aa=0&dpr=1&lod=0&prewarm=1#6A664"
+  }
+ ]
+}

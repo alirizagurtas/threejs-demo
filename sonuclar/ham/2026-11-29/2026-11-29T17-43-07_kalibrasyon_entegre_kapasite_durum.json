@@ -1,0 +1,11 @@
+{
+ "kosu_sayisi": 1,
+ "tamamlanan": 1,
+ "fail_fast": true,
+ "durduruldu": {
+  "sira": 1,
+  "tur": "kalibrasyon",
+  "neden": "gpu_render_yuk: kaldi (monoton değil: 0.35 → 2.09 → 1.49 → 2.96); gpu_yuk_kararlilik: kaldi (düzeyler ayrışmıyor (komşu artış ≤ 0))"
+ },
+ "calistirilmayan": []
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoNorm 3D · Cihaz bilgisi</title>
+<style>html,body{color:#e6edf3;background:#0d1117;margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:720px;margin:0 auto;padding:16px}h1{margin:0 0 4px;font-size:19px}.sub{color:#8b949e;font-size:13px}.card{background:#161b22;border:1px solid #2a313c;border-radius:10px;margin-top:12px;padding:12px}label{margin:6px 0;display:block}input[type=text],textarea{box-sizing:border-box;color:#e6edf3;width:100%;font:inherit;background:#0d1117;border:1px solid #2a313c;border-radius:6px;padding:10px;font-size:16px}input[type=checkbox]{vertical-align:middle;width:22px;height:22px;margin-right:6px}button{color:#04232a;font:inherit;background:#22d3ee;border:0;border-radius:8px;margin:4px 4px 0 0;padding:10px 14px;font-weight:600}button.sec{color:#e6edf3;background:#334155;font-weight:500}.btns{flex-wrap:wrap;gap:8px;margin-top:8px;display:flex}.btns button{flex:calc(50% - 8px);margin:0}pre{white-space:pre-wrap;word-break:break-all;max-height:40vh;margin:0;font:11px/1.4 ui-monospace,Consolas,monospace;overflow:auto}</style>
+  <script type="module" crossorigin src="./assets/cihaz-i3ezyrSm.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+</head>
+<body>
+<main>
+  <h1>AutoNorm 3D · Cihaz bilgisi</h1>
+  <div class="sub">Benchmark öncesi telefonun tarayıcı / GPU / WebGL / WebGPU bilgisi ve 5 sn kare hızı sondası. Sekme önde, ekran açık kalsın.</div>
+  <div class="card"><div id="ozet">…</div><div id="durum" class="sub" style="margin-top:8px"></div></div>
+  <div class="card">
+    <label>Cihaz modeli (iOS GPU adı hep "Apple GPU" der, modeli sen yaz)<input type="text" id="model" placeholder="iPhone 11"></label>
+    <label><input type="checkbox" id="dg"> Düşük Güç Modu kapalı</label>
+    <label><input type="checkbox" id="sarj"> Şarjda</label>
+    <label><input type="checkbox" id="soguk"> Soğuk başladı (son dakikalarda ağır iş yok)</label>
+    <label>Not<textarea id="not" rows="2"></textarea></label>
+    <div class="btns"><button type="button" id="send">Gönder</button><button type="button" class="sec" id="copy">JSON kopyala</button><button type="button" class="sec" id="dl">JSON indir</button><button type="button" class="sec" id="again">Tekrar ölç</button></div>
+  </div>
+  <div class="card"><pre id="cikti"></pre></div>
+</main>
+</body>
+</html>

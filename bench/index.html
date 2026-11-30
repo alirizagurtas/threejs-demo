@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoNorm 3D · Benchmark</title>
+<style>html,body{color:#e6edf3;background:#0d1117;margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1240px;margin:0 auto;padding:20px}h1{margin:0 0 4px;font-size:20px}.sub{color:#8b949e}.card{background:#161b22;border:1px solid #2a313c;border-radius:10px;margin-top:14px;padding:14px}label{white-space:nowrap;margin-right:14px}button{color:#04232a;font:inherit;cursor:pointer;background:#22d3ee;border:0;border-radius:8px;padding:9px 14px;font-weight:600}button.sec{color:#e6edf3;background:#334155;font-weight:500}input[type=text],input[type=number],select{color:#e6edf3;font:inherit;background:#0d1117;border:1px solid #2a313c;border-radius:6px;padding:5px 7px}#runner{z-index:10;background:#0d1117;display:none;position:fixed;inset:34px 0 0}#runner iframe{border:0;width:100%;height:100%}#prog{box-sizing:border-box;z-index:11;text-align:center;white-space:nowrap;text-overflow:ellipsis;background:#161b22;border-bottom:1px solid #2a313c;height:34px;padding:6px 10px;font-size:13px;display:none;position:fixed;top:0;left:0;right:0;overflow:hidden}a{color:#22d3ee}code{color:#e6edf3}#rep{width:52px}#counts{width:200px}#sure{width:64px}@media (width<=600px){main{padding:12px}h1{font-size:18px}.sub{font-size:13px}label{white-space:normal;margin:0 0 10px;display:block}input[type=text],input[type=number],select,#rep,#counts,#sure,#sogu{box-sizing:border-box;width:100%;margin-top:4px;padding:9px 10px;font-size:16px}input[type=checkbox]{vertical-align:middle;width:22px;height:22px;margin-right:6px}button{flex:calc(50% - 8px);padding:13px 10px;font-size:15px}.card{padding:12px}}#isler{border-collapse:collapse;width:100%;margin-top:8px;font-size:13px}#isler td,#isler th{text-align:left;vertical-align:top;border-top:1px solid #2a313c;padding:4px 6px}#isler th{color:#8b949e;font-weight:500}.ok{color:#3fb950}.bad{color:#f85149}.run{color:#22d3ee}.warn{color:#f97316}#alts .grp{margin:4px 0}#alts .grp b{color:#8b949e;margin-right:8px;font-weight:500}#kontrol{margin-top:6px}#sogu{width:64px}</style>
+  <script type="module" crossorigin src="./assets/index-CnhHgjCC.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="./assets/config--Fx5Kbpa.js">
+</head>
+<body>
+<main>
+  <h1>AutoNorm 3D · Benchmark</h1>
+  <div class="sub">Plan koşucuyla aynı parametrik konfigürasyondan (config.js) ve yetenek kaydından (capabilities.js) kurulur. Her koşu yeni sayfa (iframe). Ölçüm boyunca sekme önde kalsın, ekran kilitlenmesin, cihaz şarjda olsun.</div>
+  <div class="card">
+    <div><b>Hazır ayar</b> <select id="preset"></select><div id="preset-desc" class="sub" style="margin-top:4px"></div></div>
+    <div style="margin-top:8px"><b>Paket</b> <select id="suite"></select><div id="suite-desc" class="sub" style="margin-top:4px"></div></div>
+    <div id="alts-box" style="margin-top:8px"><b>Yığınlar</b> <span class="sub">(yetenek kaydı; motor · renderer · backend · splat)</span><div id="alts"></div></div>
+    <div id="prof-box" style="margin-top:8px"><b>Karşılaştırma profili</b> <span class="sub">(seçilenler sırayla; hiçbiri = profil yok)</span><div id="profs"></div></div>
+    <div id="params-box" style="margin-top:8px" class="sub">
+      <label>Tekrar <input id="rep" type="number" min="1" max="10" value="1"></label>
+      <label>Çizim <select id="render"><option value="demand">ihtiyaç olunca</option><option value="always">her kare</option><option value="always,demand">ikisi</option></select></label>
+      <label>GPU senkron <select id="senkron"><option value="fence">fence</option><option value="yok">yok</option></select></label>
+      <label>Splat girdisi <select id="girdi"><option value="sentetik">sentetik</option><option value="ortak">ortak PLY (https)</option></select></label>
+      <label>Splat sayıları <input id="counts" type="text" value="80000,300000,1000000"></label>
+      <label>Sürekli yük sn <input id="sure" type="number" value="180"></label>
+      <label>Soğuma sn <input id="sogu" type="number" min="0" value="30"></label>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" id="go">Testleri Başlat</button><button type="button" class="sec" id="dj">Toplu JSON indir</button><button type="button" class="sec" id="dh">Raporu indir (HTML)</button><button type="button" class="sec" id="up" hidden>Kaydedilmeyenleri gönder</button>
+    </div>
+    <div id="plan" class="sub" style="margin-top:8px"></div>
+    <div id="kontrol" class="sub"></div>
+    <div class="sub" style="margin-top:6px">Masaüstü ölçüm için koşucu (<code>poe bench</code>, her koşu temiz tarayıcı bağlamı) önerilir; bu sayfa telefon ve hızlı kontrol için. Cihaz bilgisi: <a href="cihaz.html">cihaz.html</a></div>
+  </div>
+  <div class="card"><b>Koşular</b> <span id="ozet" class="sub"></span><div style="overflow:auto"><table id="isler"></table></div></div>
+  <div class="card"><b>Rapor</b><div id="rep-out" style="overflow:auto;margin-top:8px" class="sub">Henüz sonuç yok.</div></div>
+</main>
+<div id="runner"></div>
+<div id="prog"></div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+ "kosu_sayisi": 1,
+ "tamamlanan": 1,
+ "fail_fast": true,
+ "durduruldu": {
+  "sira": 1,
+  "tur": "kalibrasyon",
+  "neden": "draw_call: kaldi (ölçülen 69.63, beklenen 10)"
+ },
+ "calistirilmayan": []
+}

@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./three-CzNI2IPI.js","./bench-B1924LEb.js","./config--Fx5Kbpa.js","./env-CBqXWxR-.js","./kaynak-bellegi-CU5TjlV2.js","./three.module-iL5w63nb.js","./page-Bqb8Uuy3.js","./three-BZWCzwpZ.css"])))=>i.map(i=>d[i]);
+import"./modulepreload-polyfill-P2Xu9kJm.js";import{n as e,r as t,t as n}from"./page-Bqb8Uuy3.js";e({id:`A`,motor:()=>t(()=>import(`./three-CzNI2IPI.js`),__vite__mapDeps([0,1,2,3,4,5,6,7]),import.meta.url),label:`WebGL + mesh`}).catch(e=>n(`A`,e));

@@ -1,0 +1,335 @@
+{
+ "format": "autonorm-engine-scene",
+ "version": 1,
+ "gltf": "2.0",
+ "engine": {
+  "family": "Ford 2.0 EcoBlue (Panther)",
+  "splat": "splat/engine.ply"
+ },
+ "parts": [
+  {
+   "slot": "6A664",
+   "uid": "6A664",
+   "file": "parts/6A664.glb",
+   "label_tr": "Krank Havalandırma Hortumu",
+   "system": "pcv",
+   "explode": [
+    0.20000000298023224,
+    0.25,
+    0.30000001192092896
+   ]
+  },
+  {
+   "slot": "6A785",
+   "uid": "6A785",
+   "file": "parts/6A785.glb",
+   "label_tr": "Yağ Ayırıcı (Karter Havalandırma)",
+   "system": "pcv",
+   "explode": [
+    0.05000000074505806,
+    0.5,
+    0.05000000074505806
+   ]
+  },
+  {
+   "slot": "6B209",
+   "uid": "6B209",
+   "file": "parts/6B209.glb",
+   "label_tr": "Kayış Gergi Rulmanı",
+   "system": "kayis",
+   "explode": [
+    -0.1599999964237213,
+    0.019999999552965164,
+    -0.05999999865889549
+   ]
+  },
+  {
+   "slot": "6K682",
+   "uid": "6K682",
+   "file": "parts/6K682.glb",
+   "label_tr": "Turbo Şarj",
+   "system": "egzoz",
+   "explode": [
+    0.05000000074505806,
+    -0.019999999552965164,
+    0.25
+   ]
+  },
+  {
+   "slot": "9A543",
+   "uid": "9A543",
+   "file": "parts/9A543.glb",
+   "label_tr": "Yüksek Basınç Yakıt Pompası",
+   "system": "yakit",
+   "explode": [
+    -0.11999999731779099,
+    0.11999999731779099,
+    -0.18000000715255737
+   ]
+  },
+  {
+   "slot": "9B659",
+   "uid": "9B659",
+   "file": "parts/9B659.glb",
+   "label_tr": "Hava Giriş Borusu",
+   "system": "emme",
+   "explode": [
+    0.20000000298023224,
+    0.10000000149011612,
+    0.18000000715255737
+   ]
+  },
+  {
+   "slot": "9D280",
+   "uid": "9D280",
+   "file": "parts/9D280.glb",
+   "label_tr": "Yakıt Rayı (Common Rail)",
+   "system": "yakit",
+   "explode": [
+    0.0,
+    0.44999998807907104,
+    -0.10000000149011612
+   ]
+  },
+  {
+   "slot": "9D475",
+   "uid": "9D475",
+   "file": "parts/9D475.glb",
+   "label_tr": "EGR Valfi",
+   "system": "egr",
+   "explode": [
+    -0.05000000074505806,
+    0.20000000298023224,
+    -0.15000000596046448
+   ]
+  },
+  {
+   "slot": "9E926",
+   "uid": "9E926",
+   "file": "parts/9E926.glb",
+   "label_tr": "Gaz Kelebeği Gövdesi",
+   "system": "emme",
+   "explode": [
+    0.18000000715255737,
+    0.05999999865889549,
+    -0.18000000715255737
+   ]
+  },
+  {
+   "slot": "9F593",
+   "uid": "9F593",
+   "file": "parts/9F593.glb",
+   "label_tr": "Enjektör",
+   "system": "yakit",
+   "explode": [
+    0.0,
+    0.550000011920929,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6010",
+   "uid": "6010",
+   "file": "parts/6010.glb",
+   "label_tr": "Silindir Bloğu",
+   "system": "motor",
+   "explode": [
+    0.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6019",
+   "uid": "6019",
+   "file": "parts/6019.glb",
+   "label_tr": "Triger Kapağı",
+   "system": "motor",
+   "explode": [
+    -0.20000000298023224,
+    0.05000000074505806,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6049",
+   "uid": "6049",
+   "file": "parts/6049.glb",
+   "label_tr": "Silindir Kapağı",
+   "system": "motor",
+   "explode": [
+    0.0,
+    0.20000000298023224,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6051",
+   "uid": "6051",
+   "file": "parts/6051.glb",
+   "label_tr": "Silindir Kapak Contası",
+   "system": "motor",
+   "explode": [
+    0.0,
+    0.10000000149011612,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6312",
+   "uid": "6312",
+   "file": "parts/6312.glb",
+   "label_tr": "Krank Kasnağı",
+   "system": "kayis",
+   "explode": [
+    -0.20000000298023224,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6375",
+   "uid": "6375",
+   "file": "parts/6375.glb",
+   "label_tr": "Volan",
+   "system": "motor",
+   "explode": [
+    0.25,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6582",
+   "uid": "6582",
+   "file": "parts/6582.glb",
+   "label_tr": "Külbütör Kapağı",
+   "system": "motor",
+   "explode": [
+    0.0,
+    0.4000000059604645,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6675",
+   "uid": "6675",
+   "file": "parts/6675.glb",
+   "label_tr": "Yağ Karteri",
+   "system": "yaglama",
+   "explode": [
+    0.0,
+    -0.2199999988079071,
+    -0.0
+   ]
+  },
+  {
+   "slot": "6731",
+   "uid": "6731",
+   "file": "parts/6731.glb",
+   "label_tr": "Yağ Filtresi",
+   "system": "yaglama",
+   "explode": [
+    0.019999999552965164,
+    -0.05000000074505806,
+    -0.2199999988079071
+   ]
+  },
+  {
+   "slot": "6750",
+   "uid": "6750",
+   "file": "parts/6750.glb",
+   "label_tr": "Yağ Çubuğu",
+   "system": "yaglama",
+   "explode": [
+    0.05999999865889549,
+    0.25,
+    -0.11999999731779099
+   ]
+  },
+  {
+   "slot": "6766",
+   "uid": "6766",
+   "file": "parts/6766.glb",
+   "label_tr": "Yağ Doldurma Kapağı",
+   "system": "yaglama",
+   "explode": [
+    0.05000000074505806,
+    0.4000000059604645,
+    0.05000000074505806
+   ]
+  },
+  {
+   "slot": "8509",
+   "uid": "8509",
+   "file": "parts/8509.glb",
+   "label_tr": "Devirdaim (Su Pompası)",
+   "system": "sogutma",
+   "explode": [
+    -0.18000000715255737,
+    0.10000000149011612,
+    -0.05000000074505806
+   ]
+  },
+  {
+   "slot": "8620",
+   "uid": "8620",
+   "file": "parts/8620.glb",
+   "label_tr": "Kanallı V Kayışı",
+   "system": "kayis",
+   "explode": [
+    -0.2800000011920929,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "slot": "9424",
+   "uid": "9424",
+   "file": "parts/9424.glb",
+   "label_tr": "Emme Manifoldu",
+   "system": "emme",
+   "explode": [
+    0.0,
+    0.05999999865889549,
+    -0.20000000298023224
+   ]
+  },
+  {
+   "slot": "9430",
+   "uid": "9430",
+   "file": "parts/9430.glb",
+   "label_tr": "Egzoz Manifoldu",
+   "system": "egzoz",
+   "explode": [
+    0.0,
+    0.05000000074505806,
+    0.2199999988079071
+   ]
+  },
+  {
+   "slot": "10300",
+   "uid": "10300",
+   "file": "parts/10300.glb",
+   "label_tr": "Şarj Dinamosu",
+   "system": "elektrik",
+   "explode": [
+    -0.11999999731779099,
+    0.07999999821186066,
+    -0.20000000298023224
+   ]
+  },
+  {
+   "slot": "19703",
+   "uid": "19703",
+   "file": "parts/19703.glb",
+   "label_tr": "Klima Kompresörü",
+   "system": "klima",
+   "explode": [
+    -0.10000000149011612,
+    -0.05000000074505806,
+    -0.2199999988079071
+   ]
+  }
+ ]
+}

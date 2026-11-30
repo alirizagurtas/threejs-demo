@@ -1,0 +1,154 @@
+{
+ "tur": "ssim",
+ "tarih": "2026-11-29T22:22:13.201Z",
+ "yontem": {
+  "ad": "ssim-wang2004",
+  "kanal": "Y (BT.601, sRGB kodlu 8 bit)",
+  "pencere": 11,
+  "sigma": 1.5,
+  "K1": 0.01,
+  "K2": 0.03,
+  "L": 255,
+  "kenar": "valid",
+  "alfa": "opak zorunlu"
+ },
+ "esik": null,
+ "not": "SSIM görsel doğruluk ya da parça işlevselliği garantisi değildir; kabul eşiği tanımlanmadı",
+ "referans": {
+  "dosya": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre.json",
+  "kosu_id": "2026-11-29T22-21-20_olcut_entegre#1",
+  "yigin": "L",
+  "adaptor": {
+   "motor": "playcanvas",
+   "surum": "2.24.3",
+   "renderer": "WebglGraphicsDevice",
+   "backend": "webgl2",
+   "splat": "playcanvas-gs"
+  },
+  "karsilastirma": "esit-is",
+  "varlik": {
+   "yol": "assets/engines/ford/ecoblue-2.0/procedural/web",
+   "sha256": "abc5a61e13adc203",
+   "dosya": 28
+  },
+  "veri": {
+   "mesh": {
+    "tur": "sentetik",
+    "kaynak": "./ford/ecoblue-2.0/procedural/web/"
+   },
+   "splat": {
+    "tur": "sentetik",
+    "kaynak": "ortak PLY (synth.js, motor bağımsız)",
+    "tohum": 7,
+    "n": 300000,
+    "dosya": "splat/ortak-300k-t7.ply",
+    "sha256": "d26047b7ae5fc1711a5e2c5c353d38c6bd0fd37eabf09e862ed9ff8927e0f3d3"
+   }
+  },
+  "kare_tanim_surum": 1,
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "gecerli": true
+ },
+ "karsilastirilan": {
+  "dosya": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre.json",
+  "kosu_id": "2026-11-29T22-21-20_olcut_entegre#5",
+  "yigin": "M",
+  "adaptor": {
+   "motor": "playcanvas",
+   "surum": "2.24.3",
+   "renderer": "WebgpuGraphicsDevice",
+   "backend": "webgpu",
+   "splat": "playcanvas-gs"
+  },
+  "karsilastirma": "esit-is",
+  "varlik": {
+   "yol": "assets/engines/ford/ecoblue-2.0/procedural/web",
+   "sha256": "abc5a61e13adc203",
+   "dosya": 28
+  },
+  "veri": {
+   "mesh": {
+    "tur": "sentetik",
+    "kaynak": "./ford/ecoblue-2.0/procedural/web/"
+   },
+   "splat": {
+    "tur": "sentetik",
+    "kaynak": "ortak PLY (synth.js, motor bağımsız)",
+    "tohum": 7,
+    "n": 300000,
+    "dosya": "splat/ortak-300k-t7.ply",
+    "sha256": "d26047b7ae5fc1711a5e2c5c353d38c6bd0fd37eabf09e862ed9ff8927e0f3d3"
+   }
+  },
+  "kare_tanim_surum": 1,
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "gecerli": true
+ },
+ "sonuclar": [
+  {
+   "temsil": "mesh",
+   "poz_id": "genel",
+   "ssim": 0.999957,
+   "min": 0.816018,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_mesh_genel.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_mesh_genel.png"
+  },
+  {
+   "temsil": "mesh",
+   "poz_id": "on",
+   "ssim": 0.999938,
+   "min": 0.802237,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_mesh_on.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_mesh_on.png"
+  },
+  {
+   "temsil": "mesh",
+   "poz_id": "ust",
+   "ssim": 0.999696,
+   "min": 0.719495,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_mesh_ust.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_mesh_ust.png"
+  },
+  {
+   "temsil": "mesh",
+   "poz_id": "yakin",
+   "ssim": 0.999975,
+   "min": 0.837589,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_mesh_yakin.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_mesh_yakin.png"
+  },
+  {
+   "temsil": "hibrit",
+   "poz_id": "genel",
+   "ssim": 0.999121,
+   "min": 0.71191,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_hibrit_genel.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_hibrit_genel.png"
+  },
+  {
+   "temsil": "hibrit",
+   "poz_id": "on",
+   "ssim": 0.998643,
+   "min": 0.640828,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_hibrit_on.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_hibrit_on.png"
+  },
+  {
+   "temsil": "hibrit",
+   "poz_id": "ust",
+   "ssim": 0.998543,
+   "min": 0.550069,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_hibrit_ust.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_hibrit_ust.png"
+  },
+  {
+   "temsil": "hibrit",
+   "poz_id": "yakin",
+   "ssim": 0.998443,
+   "min": 0.635569,
+   "referans_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/1_L_hibrit_yakin.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T22-21-20_olcut_entegre_kareler/5_M_hibrit_yakin.png"
+  }
+ ],
+ "atlanan": []
+}

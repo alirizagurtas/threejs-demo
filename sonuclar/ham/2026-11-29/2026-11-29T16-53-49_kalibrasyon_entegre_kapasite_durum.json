@@ -1,0 +1,11 @@
+{
+ "kosu_sayisi": 1,
+ "tamamlanan": 1,
+ "fail_fast": true,
+ "durduruldu": {
+  "sira": 1,
+  "tur": "kalibrasyon",
+  "neden": "gpu_render_yuk: kaldi (doğrusal değil: r2=0.920)"
+ },
+ "calistirilmayan": []
+}

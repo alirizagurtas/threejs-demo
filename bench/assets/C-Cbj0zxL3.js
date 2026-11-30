@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./three-ZaryRtqa.js","./bench-7AC2YPmB.js","./three.webgpu-2Wk8rUj9.js","./three.core-DL9i8vD-.js","./page-BeV6Gyjm.js","./three-BZWCzwpZ.css"])))=>i.map(i=>d[i]);
+import"./bench-7AC2YPmB.js";import{n as e,r as t,t as n}from"./page-BeV6Gyjm.js";e({id:`C`,motor:()=>t(()=>import(`./three-ZaryRtqa.js`),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url),label:`WebGPU + three.js splat (hibrit)`}).catch(e=>n(`C`,e));

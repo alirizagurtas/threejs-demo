@@ -1,0 +1,1 @@
+export{P as gpsPartitionComputeShaderWGSL}from"./babylon-DpEbhyJK.js";

@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./playcanvas-DCkWGoTD.js","./bench-B1924LEb.js","./config--Fx5Kbpa.js","./env-CBqXWxR-.js","./kaynak-bellegi-CU5TjlV2.js","./page-Bqb8Uuy3.js"])))=>i.map(i=>d[i]);
+import"./modulepreload-polyfill-P2Xu9kJm.js";import{n as e,r as t,t as n}from"./page-Bqb8Uuy3.js";e({id:`J`,motor:()=>t(()=>import(`./playcanvas-DCkWGoTD.js`),__vite__mapDeps([0,1,2,3,4,5]),import.meta.url),label:`PlayCanvas WebGPU + mesh`}).catch(e=>n(`J`,e));

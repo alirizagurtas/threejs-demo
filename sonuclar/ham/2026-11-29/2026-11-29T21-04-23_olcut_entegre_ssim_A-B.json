@@ -1,0 +1,108 @@
+{
+ "tur": "ssim",
+ "tarih": "2026-11-29T21:04:54.588Z",
+ "yontem": {
+  "ad": "ssim-wang2004",
+  "kanal": "Y (BT.601, sRGB kodlu 8 bit)",
+  "pencere": 11,
+  "sigma": 1.5,
+  "K1": 0.01,
+  "K2": 0.03,
+  "L": 255,
+  "kenar": "valid",
+  "alfa": "opak zorunlu"
+ },
+ "esik": null,
+ "not": "SSIM görsel doğruluk ya da parça işlevselliği garantisi değildir; kabul eşiği tanımlanmadı",
+ "referans": {
+  "dosya": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre.json",
+  "kosu_id": "2026-11-29T21-04-23_olcut_entegre#4",
+  "yigin": "A",
+  "adaptor": {
+   "motor": "three",
+   "surum": "r187",
+   "renderer": "WebGLRenderer",
+   "backend": "webgl2",
+   "splat": "yok"
+  },
+  "karsilastirma": "esit-is",
+  "varlik": {
+   "yol": "assets/engines/ford/ecoblue-2.0/procedural/web",
+   "sha256": "abc5a61e13adc203",
+   "dosya": 28
+  },
+  "veri": {
+   "mesh": {
+    "tur": "sentetik",
+    "kaynak": "./ford/ecoblue-2.0/procedural/web/"
+   },
+   "splat": null
+  },
+  "kare_tanim_surum": 1,
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "gecerli": true
+ },
+ "karsilastirilan": {
+  "dosya": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre.json",
+  "kosu_id": "2026-11-29T21-04-23_olcut_entegre#3",
+  "yigin": "B",
+  "adaptor": {
+   "motor": "three",
+   "surum": "r187",
+   "renderer": "WebGPURenderer",
+   "backend": "webgpu",
+   "splat": "yok"
+  },
+  "karsilastirma": "esit-is",
+  "varlik": {
+   "yol": "assets/engines/ford/ecoblue-2.0/procedural/web",
+   "sha256": "abc5a61e13adc203",
+   "dosya": 28
+  },
+  "veri": {
+   "mesh": {
+    "tur": "sentetik",
+    "kaynak": "./ford/ecoblue-2.0/procedural/web/"
+   },
+   "splat": null
+  },
+  "kare_tanim_surum": 1,
+  "gpu": "Intel(R) Iris(R) Xe Graphics",
+  "gecerli": true
+ },
+ "sonuclar": [
+  {
+   "temsil": "mesh",
+   "poz_id": "genel",
+   "ssim": 0.953194,
+   "min": 0.587932,
+   "referans_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/4_A_mesh_genel.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/3_B_mesh_genel.png"
+  },
+  {
+   "temsil": "mesh",
+   "poz_id": "on",
+   "ssim": 0.946405,
+   "min": 0.587892,
+   "referans_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/4_A_mesh_on.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/3_B_mesh_on.png"
+  },
+  {
+   "temsil": "mesh",
+   "poz_id": "ust",
+   "ssim": 0.915971,
+   "min": 0.579719,
+   "referans_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/4_A_mesh_ust.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/3_B_mesh_ust.png"
+  },
+  {
+   "temsil": "mesh",
+   "poz_id": "yakin",
+   "ssim": 0.985233,
+   "min": 0.555298,
+   "referans_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/4_A_mesh_yakin.png",
+   "karsilastirilan_png": "results/2026-11-29/2026-11-29T21-04-23_olcut_entegre_kareler/3_B_mesh_yakin.png"
+  }
+ ],
+ "atlanan": []
+}

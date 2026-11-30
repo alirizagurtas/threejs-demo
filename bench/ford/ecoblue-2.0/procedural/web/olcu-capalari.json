@@ -1,0 +1,63 @@
+{
+ "_aciklama": "Ölçü çapaları: ölçünün parça üzerinde NEREYE çizileceği (glTF Y-up, metre, parça GLB koordinatı). Değer burada değil, ürün verisinden gelir; anahtar = ölçü kimliği. Prosedürel model: konumlar temsilidir. Kaynak: pipeline ecoblue_procedural.py hortum yolu (Blender Z-up → glTF (x, z, -y)), elle yazıldı.",
+ "6A664": {
+  "uzunluk": {
+   "tur": "yol",
+   "noktalar": [
+    [
+     0.23,
+     0.625,
+     0.09
+    ],
+    [
+     0.28,
+     0.62,
+     0.11
+    ],
+    [
+     0.32,
+     0.56,
+     0.16
+    ],
+    [
+     0.335,
+     0.47,
+     0.22
+    ],
+    [
+     0.335,
+     0.45,
+     0.21
+    ]
+   ]
+  },
+  "ic_cap": {
+   "tur": "cap",
+   "merkez": [
+    0.23,
+    0.625,
+    0.09
+   ],
+   "eksen": [
+    1,
+    0,
+    0
+   ],
+   "r": 0.016
+  },
+  "dis_cap": {
+   "tur": "cap",
+   "merkez": [
+    0.335,
+    0.462,
+    0.216
+   ],
+   "eksen": [
+    0,
+    -0.894,
+    -0.447
+   ],
+   "r": 0.02
+  }
+ }
+}

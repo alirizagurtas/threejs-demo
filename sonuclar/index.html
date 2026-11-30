@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoNorm 3D · Sonuçlar</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--ac:#22d3ee;--ok:#3fb950;--bad:#f85149;--warn:#d29922}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+  main{max-width:1200px;margin:0 auto;padding:14px}
+  h1{font-size:19px;margin:4px 0 2px}
+  .sub{color:var(--dim);font-size:12.5px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:12px}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+  label{display:flex;flex-direction:column;font-size:12px;color:var(--dim);gap:2px}
+  select,input[type=search]{background:#0d1117;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-size:14px;min-width:120px}
+  button{background:#1f6feb22;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-size:14px;cursor:pointer}
+  button.ac{background:var(--ac);color:#04222b;border-color:var(--ac);font-weight:600}
+  .tw{margin-top:8px}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  td:nth-child(2),td:nth-child(5),td:nth-child(8){white-space:nowrap}
+  th{cursor:pointer;color:var(--dim);font-weight:600;user-select:none}
+  tr.row{cursor:pointer}tr.row:hover{background:#ffffff0a}tr.sel{background:#22d3ee18}
+  .tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11.5px;border:1px solid var(--line);color:var(--dim)}
+  .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:6px}
+  .kv{background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:8px}
+  .kv b{display:block;font-size:12px;color:var(--dim);font-weight:500}
+  svg{width:100%;height:auto;background:#0d1117;border:1px solid var(--line);border-radius:8px;margin-top:8px}
+  pre{overflow:auto;max-height:240px;background:#0d1117;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px}
+  .cmp{table-layout:fixed;width:100%}.cmp td,.cmp th{white-space:normal;overflow-wrap:anywhere;font-size:12.5px}
+  .cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:var(--card);color:var(--dim);width:78px}
+  .mob{display:none}.cmpw{overflow-x:auto}.cmpw,.grid{clear:both}
+  @media(max-width:760px){
+    .mob{display:flex}
+    #tablo,#tablo tbody{display:block}#tablo thead{display:none}
+    #tablo tr.row{display:grid;grid-template-columns:30px auto 1fr auto;gap:3px 8px;padding:9px 2px;border-bottom:1px solid var(--line)}
+    #tablo td{display:block;padding:0;border:0;white-space:normal}
+    #tablo td:nth-child(1){grid-column:1;grid-row:1/5}
+    #tablo td:nth-child(2){grid-column:2/4;grid-row:1;color:var(--dim)}
+    #tablo td:nth-child(8){grid-column:4;grid-row:1}
+    #tablo td:nth-child(4){grid-column:2;grid-row:2}
+    #tablo td:nth-child(5){grid-column:3;grid-row:2}
+    #tablo td:nth-child(6){grid-column:2/5;grid-row:3;color:var(--dim)}
+    #tablo td:nth-child(7){grid-column:2/5;grid-row:4}
+    #tablo td:nth-child(3),#tablo td:nth-child(9){display:none}
+  }
+  @media(max-width:600px){main{padding:8px}label{flex:1 1 calc(50% - 8px)}select,input[type=search]{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <h1>AutoNorm 3D · Benchmark sonuçları</h1>
+  <div class="sub" id="durum">Yükleniyor…</div>
+
+  <div class="card">
+    <div class="filters">
+      <label>Cihaz<select id="f-cihaz"></select></label>
+      <label>Tür<select id="f-tur"></select></label>
+      <label>Alternatif<select id="f-alt"></select></label>
+      <label>Geçerlilik<select id="f-gec"><option value="">Hepsi</option><option value="1">Yalnız geçerli</option><option value="0">Yalnız geçersiz/hatalı</option></select></label>
+      <label>Ara<input type="search" id="f-q" placeholder="ad, kod, ayar…"></label>
+      <label class="mob">Sırala<select id="f-sort"><option value="tarih:-1">Yeni → eski</option><option value="tarih:1">Eski → yeni</option><option value="cihaz:1">Cihaz</option><option value="tur:1">Tür</option><option value="alt:1">Alternatif</option><option value="gecerli:1">Önce geçersiz</option></select></label>
+      <button type="button" id="b-temiz">Süz temizle</button>
+      <button type="button" id="b-karsi" class="ac">Karşılaştır (<span id="n-sec">0</span>)</button>
+    </div>
+    <div class="tw"><table id="tablo"><thead></thead><tbody></tbody></table></div>
+    <div class="sub" id="sayac" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card" id="karsi" style="display:none"></div>
+  <div class="card" id="detay" style="display:none"></div>
+</main>
+<script>
+var $ = (s) => document.querySelector(s);
+var rows = [], imza = '', sel = {}, sortKey = 'tarih', sortDir = -1;
+var COLS = [
+  ['', null], ['Tarih', 'tarih'], ['Cihaz', 'cihaz'], ['Tür', 'tur'], ['Alt.', 'alt'],
+  ['Ayar', null], ['Sonuç', null], ['Geçerli', 'gecerli'], ['Kod', null]
+];
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtDate(t) { if (!t) return '?'; var d = new Date(t); if (Number.isNaN(d.getTime())) return esc(t); var p = (n) => (n < 10 ? '0' : '') + n; return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function ayarText(k) {
+  var a = k.ayar || {}, o = [];
+  if (a.render) o.push(a.render === 'always' ? 'her kare' : 'ihtiyaç');
+  if (a.dpr != null) o.push(`dpr${a.dpr}`);
+  if (a.pp && a.pp !== 'high-performance') o.push(`pp=${a.pp}`);
+  if (a.aa) o.push('AA');
+  if (a.splatN && k.tur !== 'meshramp') o.push((Number.isNaN(+a.splatN) ? a.splatN : `${+a.splatN / 1000}K`));
+  if (a.backend && /fallback/.test(a.backend)) o.push('WebGL2*');
+  return o.join(' · ');
+}
+function sonucText(k) {
+  var m = k.m || {};
+  if (k.hata) return `HATA: ${k.hata}`;
+  if (k.tur === 'std') return `tur ${m.tur_p50}/${m.tur_p95} ms · ${m.tur_fps} FPS`;
+  if (k.tur === 'ramp' || k.tur === 'meshramp') return `skor ${m.skor == null ? '?' : m.skor.toLocaleString('tr-TR')} ${m.birim || ''}${m.olcut === 'fps' ? ' (ölçüt: ort. FPS)' : ''}`;
+  if (k.tur === 'sustained') return `${m.ilk_fps} → ${m.son_fps} FPS (${m.dusus_pct == null ? '?' : `${m.dusus_pct}%`}, ${m.sure_s} sn)`;
+  return '';
+}
+function kodText(k) { var g = k.kod || {}; return g.git ? g.git + (g.kirli ? ' (kirli)' : '') : 'bilinmiyor'; }
+function fill(sel, vals, first) {
+  var cur = sel.value;
+  sel.innerHTML = `<option value="">${first}</option>${vals.map((v) => `<option>${esc(v)}</option>`).join('')}`;
+  if (vals.indexOf(cur) >= 0) sel.value = cur;
+}
+function uniq(key) { var s = {}; rows.forEach((k) => { s[k[key]] = 1; }); return Object.keys(s).sort(); }
+function filtered() {
+  var c = $('#f-cihaz').value, t = $('#f-tur').value, a = $('#f-alt').value, g = $('#f-gec').value, q = $('#f-q').value.toLowerCase();
+  var out = rows.filter((k) => {
+    if (c && k.cihaz !== c) return false;
+    if (t && k.tur !== t) return false;
+    if (a && k.alt !== a) return false;
+    if (g === '1' && !k.gecerli) return false;
+    if (g === '0' && k.gecerli) return false;
+    if (q && (`${k.ad} ${kodText(k)} ${ayarText(k)} ${k.cihaz} ${k.dosya}`).toLowerCase().indexOf(q) < 0) return false;
+    return true;
+  });
+  out.sort((x, y) => { var a1 = x[sortKey], b1 = y[sortKey]; if (a1 == null) a1 = ''; if (b1 == null) b1 = ''; return (a1 < b1 ? -1 : a1 > b1 ? 1 : 0) * sortDir; });
+  return out;
+}
+function renderTable() {
+  var th = COLS.map((c) => `<th data-k="${c[1] || ''}">${c[0]}${c[1] === sortKey ? (sortDir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('');
+  $('#tablo thead').innerHTML = `<tr>${th}</tr>`;
+  var list = filtered();
+  $('#tablo tbody').innerHTML = list.map((k) => '<tr class="row' + (sel[k.id] ? ' sel' : '') + '" data-id="' + esc(k.id) + '">' +
+      '<td><input type="checkbox" class="ck" ' + (sel[k.id] ? 'checked' : '') + '></td>' +
+      '<td>' + fmtDate(k.tarih) + '</td><td>' + esc(k.cihaz) + '</td><td><span class="tag">' + esc(k.tur) + '</span></td><td>' + esc(k.alt) + '</td>' +
+      '<td>' + esc(ayarText(k)) + '</td><td>' + esc(sonucText(k)) + '</td>' +
+      '<td class="' + (k.gecerli ? 'ok' : 'bad') + '">' + (k.gecerli ? 'evet' : 'hayır') + (k.uyari ? ` <span class="warn" title="${esc(k.uyari)}">⚠</span>` : '') + '</td>' +
+      '<td class="' + (k.kod?.kirli ? 'warn' : '') + '">' + esc(kodText(k)) + '</td></tr>').join('');
+  $('#sayac').textContent = `${list.length} / ${rows.length} kayıt gösteriliyor`;
+  $('#n-sec').textContent = Object.keys(sel).length;
+}
+function lineChart(seri) {
+  var W = 600, H = 200, pl = 36, pb = 22, maxT = seri[seri.length - 1].t, maxF = 65;
+  var x = (t) => pl + (W - pl - 8) * t / maxT, y = (f) => H - pb - (H - pb - 10) * f / maxF;
+  var d = seri.map((s, i) => `${(i ? 'L' : 'M') + x(s.t).toFixed(1)} ${y(s.fps).toFixed(1)}`).join(' ');
+  var g = [0, 20, 40, 60].map((f) => `<line x1="${pl}" x2="${W - 8}" y1="${y(f)}" y2="${y(f)}" stroke="#30363d"/><text x="2" y="${y(f) + 4}" fill="#8b949e" font-size="11">${f}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}">${g}<line x1="${pl}" x2="${W - 8}" y1="${y(60)}" y2="${y(60)}" stroke="#3fb950" stroke-dasharray="4 3"/><path d="${d}" fill="none" stroke="#22d3ee" stroke-width="2"/><text x="${pl}" y="${H - 5}" fill="#8b949e" font-size="11">FPS (zaman: 0–${maxT} sn)</text></svg>`;
+}
+function stepChart(m) {
+  var st = m.adimlar || []; if (!st.length) return '';
+  var W = 600, H = 200, pl = 36, pb = 22, maxP = Math.max(m.hedef_ms || 18, Math.max.apply(null, st.map((s) => s.p95))) * 1.15;
+  var bw = (W - pl - 8) / st.length, y = (v) => H - pb - (H - pb - 10) * v / maxP;
+  var bars = st.map((s, i) => `<rect x="${pl + i * bw + 4}" y="${y(s.p95)}" width="${bw - 8}" height="${H - pb - y(s.p95)}" fill="${s.gecti ? '#3fb950' : '#f85149'}"/><text x="${pl + i * bw + bw / 2}" y="${H - 6}" fill="#8b949e" font-size="10" text-anchor="middle">${s.n >= 1000 ? `${Math.round(s.n / 1000)}K` : s.n}</text>`).join('');
+  var hy = m.hedef_ms && m.olcut !== 'fps' ? `<line x1="${pl}" x2="${W - 8}" y1="${y(m.hedef_ms)}" y2="${y(m.hedef_ms)}" stroke="#d29922" stroke-dasharray="4 3"/><text x="${W - 10}" y="${y(m.hedef_ms) - 4}" fill="#d29922" font-size="11" text-anchor="end">hedef ${m.hedef_ms} ms</text>` : '';
+  return `<svg viewBox="0 0 ${W} ${H}">${bars}${hy}<text x="2" y="12" fill="#8b949e" font-size="11">p95 (ms) · yeşil = geçti · ölçüt: ${m.olcut === 'fps' ? 'ort. FPS ≥ 54,5 ve p99 ≤ 33,3 ms' : `p95 ≤ ${m.hedef_ms} ms`}</text></svg>`;
+}
+function showDetail(k) {
+  var m = k.m || {}, a = k.ayar || {};
+  var kv = (n, v) => `<div class="kv"><b>${n}</b>${esc(v == null || v === '' ? '—' : v)}</div>`;
+  var h = `<b>${esc(k.ad)}</b> <span class="tag">${esc(k.tur)}</span> <button type="button" id="b-kapat" style="float:right">Kapat</button>`;
+  h += `<div class="grid">${kv('Tarih', fmtDate(k.tarih))}${kv('Cihaz', k.cihaz)}${kv('Cihaz notu (elle)', k.cihaz_not)}${kv('Geçerli', k.gecerli ? 'evet' : 'hayır')}${kv('Uyarı / hata', k.uyari || k.hata)}${kv('Kod', kodText(k))}${kv('Tekrar', k.tekrar)}${kv('Çizim', a.render)}${kv('dpr', a.dpr)}${kv('powerPreference', a.pp)}${kv('Arka uç', a.backend)}${kv('Splat sayısı', a.splatN)}${kv('Hazır (ms)', m.hazir_ms)}${kv('Yenileme (Hz, yüklemede)', m.yenileme_hz)}${kv('Kaynak dosya', k.dosya)}</div>`;
+  if (m.seri) h += lineChart(m.seri);
+  if (m.adimlar) h += stepChart(m);
+  h += `<p><a style="color:var(--ac)" target="_blank" href="ham/${k.dosya.split('/').map(encodeURIComponent).join('/')}">Ham JSON dosyasını aç</a></p>`;
+  var el = $('#detay'); el.innerHTML = h; el.style.display = 'block';
+  $('#b-kapat').onclick = () => { el.style.display = 'none'; };
+  el.scrollIntoView({behavior: 'smooth'});
+}
+var CMP = [
+  ['Tarih', (k) => fmtDate(k.tarih)], ['Cihaz', (k) => k.cihaz], ['Tür / alt.', (k) => `${k.tur} / ${k.alt}`],
+  ['Ayar', ayarText], ['Geçerli', (k) => k.gecerli ? 'evet' : 'hayır'],
+  ['Tur p50 (ms)', (k) => k.m.tur_p50], ['Tur p95 (ms)', (k) => k.m.tur_p95], ['Tur FPS', (k) => k.m.tur_fps],
+  ['Splat/üçgen skoru', (k) => k.m.skor], ['Başlangıç FPS', (k) => k.m.ilk_fps], ['Son FPS', (k) => k.m.son_fps], ['Düşüş %', (k) => k.m.dusus_pct],
+  ['Hazır (ms)', (k) => k.m.hazir_ms], ['Kod', kodText]
+];
+function renderCompare() {
+  var list = rows.filter((k) => sel[k.id]);
+  var el = $('#karsi');
+  if (!list.length) { el.style.display = 'none'; return; }
+  var h = `<b>Karşılaştırma</b> <button type="button" id="b-ksil" style="float:right">Seçimi temizle</button><div class="tw cmpw"><table class="cmp" style="min-width:${78 + list.length * 96}px"><thead><tr><th></th>${list.map((k, i) => `<th>#${i + 1}</th>`).join('')}</tr></thead><tbody>`;
+  CMP.forEach((r) => {
+    var vals = list.map((k) => { var v = r[1](k); return v == null || v === '' ? '—' : v; });
+    if (vals.every((v) => v === '—')) return;
+    h += `<tr><td>${r[0]}</td>${vals.map((v) => `<td>${esc(v)}</td>`).join('')}</tr>`;
+  });
+  el.innerHTML = `${h}</tbody></table></div>`;
+  el.style.display = 'block';
+  $('#b-ksil').onclick = () => { sel = {}; renderTable(); renderCompare(); };
+}
+function load(first) {
+  return fetch('api/kayitlar').then((r) => r.json()).then((d) => {
+    var yeni = first ? 0 : d.kayitlar.length - rows.length;
+    imza = d.imza; rows = d.kayitlar;
+    fill($('#f-cihaz'), uniq('cihaz'), 'Hepsi'); fill($('#f-tur'), uniq('tur'), 'Hepsi'); fill($('#f-alt'), uniq('alt'), 'Hepsi');
+    renderTable(); renderCompare();
+    var gec = rows.filter((k) => k.gecerli).length;
+    $('#durum').textContent = `${d.dosyaSayisi} dosya · ${rows.length} kayıt (${gec} geçerli, ${rows.length - gec} geçersiz/hatalı)${d.atlanan.length ? ` · okunamayan: ${d.atlanan.map((a) => a.dosya).join(', ')}` : ''} · yeni sonuçlar otomatik gelir${yeni > 0 ? ` · +${yeni} yeni kayıt` : ''}`;
+  });
+}
+document.addEventListener('click', (e) => {
+  var th = e.target.closest('th[data-k]');
+  if (th?.dataset.k) { if (sortKey === th.dataset.k) sortDir = -sortDir; else { sortKey = th.dataset.k; sortDir = 1; } renderTable(); return; }
+  var tr = e.target.closest('tr.row'); if (!tr) return;
+  var id = tr.dataset.id;
+  if (e.target.classList.contains('ck')) { if (sel[id]) delete sel[id]; else sel[id] = 1; renderTable(); renderCompare(); return; }
+  var k = rows.filter((x) => x.id === id)[0]; if (k) showDetail(k);
+});
+['f-cihaz', 'f-tur', 'f-alt', 'f-gec'].forEach((id) => { $(`#${id}`).onchange = renderTable; });
+$('#f-q').oninput = renderTable;
+$('#f-sort').onchange = function () { var p = this.value.split(':'); sortKey = p[0]; sortDir = +p[1]; renderTable(); };
+$('#b-temiz').onclick = () => { ['f-cihaz', 'f-tur', 'f-alt', 'f-gec', 'f-q'].forEach((id) => { $(`#${id}`).value = ''; }); renderTable(); };
+$('#b-karsi').onclick = () => { renderCompare(); var el = $('#karsi'); if (el.style.display !== 'none') el.scrollIntoView({behavior: 'smooth'}); };
+load(true).catch((e) => { $('#durum').textContent = `Yüklenemedi: ${e}`; });
+// yeni sonuç var mı? (3 sn'de bir hafif imza sorgusu; değişince tam yenile)
+setInterval(() => {
+  fetch('api/imza').then((r) => r.json()).then((d) => { if (d.imza !== imza) load(false); }).catch(() => {});
+}, 3000);
+</script>
+</body>
+</html>
